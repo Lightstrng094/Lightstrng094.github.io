@@ -1489,6 +1489,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       *,
       *::before,
       *::after {
@@ -1761,7 +1762,8 @@
         </div>
         <div class="field full">
           <label for="customerNote">Ghi chú</label>
-          <textarea id="customerNote" name="customer_note" placeholder="Ví dụ: lấy lúc 10:30, ít đá, thêm muỗng..."></textarea>
+          <textarea id="customerNote" name="customer_note"
+            placeholder="Ví dụ: lấy lúc 10:30, ít đá, thêm muỗng..."></textarea>
         </div>
       </div>
 
@@ -1787,7 +1789,7 @@
   <script>
     const ORDER_EMAIL = "lightstrng094@gmail.com";
     const CART_KEY = "mot-chut-nang-cart";
-    const ORDER_ENDPOINT = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbwdKcj5gEQ1znF0b9h3GqXGvuXLOPQrf5z4hdLTytdI5ENhhNKFTl1k608MUK5K34rSLw/exec";
     const DEMO_MODE = new URLSearchParams(window.location.search).get("demo");
 
     const products = [
@@ -2003,9 +2005,9 @@
       els.cartBody.innerHTML = `
         <div class="cart-list">
           ${cart.map(item => {
-            const product = getProduct(item.id);
-            if (!product) return "";
-            return `
+        const product = getProduct(item.id);
+        if (!product) return "";
+        return `
               <article class="cart-item">
                 <div class="cart-icon" aria-hidden="true">${product.icon}</div>
                 <div class="cart-meta">
@@ -2022,7 +2024,7 @@
                 </div>
               </article>
             `;
-          }).join("")}
+      }).join("")}
         </div>
       `;
 
